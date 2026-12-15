@@ -15,7 +15,7 @@ Use the Stock Screener by ValuEdge connection for public screening only. Reuse m
    - Quality — ROIC > 15%, operating margin > 15%, FCF yield > 0.000001. Flag unsuitable sectors.
    - Growth — annual EPS growth ≥ 10%, positive PEG < 1. Label its denominator as unknown when necessary.
 3. A failed observed condition rules out a conjunction. With no failures, any missing input leaves it unresolved. Count verified matches and unknowns separately. For each disagreement show the value, cutoff and next piece of evidence.
-4. For visual requests, use the bundled board as described in [Board instructions](references/board.md). For plain text show the same columns, dates and caveats. If the tests differ from the board's supported rules, use a tailored table instead. Do not create a second search to fill an absent field.
+4. For visual requests, use Claude’s native artifact capability where available, following [Board instructions](references/board.md). For plain text show the same columns, dates and caveats. If the tests differ from the board's supported rules, use a tailored table instead. Do not create a second search to fill an absent field.
 
 ## Check the result
 

@@ -11,9 +11,9 @@
   "plugins": [
     {
       "name": "stock-screener-studio",
-      "source": "./",
+      "source": "./plugin",
       "description": "Screen US and international stocks. Compare value, business quality and earnings growth side by side, test fair value assumptions and explain what changed between stock screens. Live searches require a ValuEdge account. Market coverage and plan limits apply.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

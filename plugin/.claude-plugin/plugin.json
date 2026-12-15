@@ -1,7 +1,7 @@
 {
   "name": "stock-screener-studio",
   "displayName": "Stock Screener Studio by ValuEdge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Screen US and international stocks. Compare value, business quality and earnings growth side by side, test fair value assumptions and explain what changed between stock screens. Live searches require a ValuEdge account. Market coverage and plan limits apply.",
   "author": {
     "name": "ValuEdge",
@@ -15,7 +15,7 @@
   "termsOfServiceUrl": "https://valuedge.app/terms",
   "repository": "https://github.com/valuedge-app/stock-screener-studio",
   "license": "MIT",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "stock screener",
     "stock scanner",

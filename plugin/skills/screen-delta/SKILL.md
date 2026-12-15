@@ -12,7 +12,7 @@ Use the Stock Screener by ValuEdge connection for public screening only. Reuse m
 1. Require a prior snapshot and a current one. For a requested refresh reuse the approved recipe with the same exchange, rules, units and order. Confirm matching versions and distinguish adjusted prices, revisions and corporate actions. Join by stable listing identifier or exact symbol plus venue, currency and share class if verified.
 2. For each comparable row verify P0, V0, P1, V1 and target m. Compare P0 ≤ V0 × (1−m) with P1 ≤ V1 × (1−m). For a transition also test P1 against V0 and P0 against V1. Only a switch explained by price alone with a falling price qualifies as a price-driven entry. If both alone suffice or neither suffices, label the result mixed.
 3. Distinguish the price-rule change from the combined-rule change. Recheck all other conditions on both dates. If those also switch, report multiple drivers. Treat missing rows, incomplete pages, changed scope or stale inputs as unverified. Presence alone does not show why a stock entered.
-4. For an interactive comparison, use the method-comparison board's Changes view with a prior exported snapshot. Report only the requested event type first and show unresolved counts separately. Provide an updated snapshot only on request. Never claim background monitoring from an on-demand comparison.
+4. For an interactive comparison, use the same native artifact layout as method-comparison, adding a Changes table with Before, Now and Driver columns. Include only comparable user-supplied snapshots. Report only the requested event type first and show unresolved counts separately. Provide an updated snapshot only on request. Never claim background monitoring from an on-demand comparison.
 
 ## Check the result
 

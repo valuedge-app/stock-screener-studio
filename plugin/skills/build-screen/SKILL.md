@@ -19,7 +19,7 @@ If a required mode or filter is absent, identify the gap. Do not silently change
 
 1. Identify listing universe, filters, exact comparisons, periods, sort and result count. Ask only for an ambiguity that materially changes eligibility. Use the user's language for the answer and the connector's English keys for inputs.
 2. Prefer a named preset only if its baseline matches the request. For classic US searches disclose NYSE/NASDAQ, the effective cap floor and fair value requirement. For an independent US financial search use fundamental mode where available. Choose the international, daily or combined workflow for those requests.
-3. Convert 8% to 0.08 and $2bn to 2000000000. Keep ratios as multiples. Verify comparison operators in the active tool schema. Do not silently translate 'positive every year' into CAGR or replace net debt with total debt.
+3. Convert 8% to 0.08 and USD 2 billion to 2000000000. Keep ratios as multiples. Verify comparison operators in the active tool schema. Do not silently translate 'positive every year' into CAGR or replace net debt with total debt.
 4. Check response status first, then applied filters, returned count, completeness and dates. Lead with the conclusion, repeat the material thresholds and show up to five useful comparisons unless more are requested. Retain every mandatory rule.
 
 ## Check the result
