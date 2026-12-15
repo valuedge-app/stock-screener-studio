@@ -1,0 +1,6 @@
+{
+  "valuedge-screener": {
+    "type": "http",
+    "url": "https://valuedge.app/mcp/screener"
+  }
+}

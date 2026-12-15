@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Stock Screener Studio · ValuEdge</title>
+<style>
+:root{color-scheme:light;--bg:#eff2ee;--paper:#fff;--line:#dbe3df;--ink:#0d241f;--sub:#52635e;--green:#006a49;--mint:#e6f6eb;--rust:#934313;--sand:#fcf1e6;--tile:#f5f7f5;--cta:#104d3c}
+:root.dark{color-scheme:dark;--bg:#0d1514;--paper:#14201d;--line:#354942;--ink:#f5faf7;--sub:#abbbb4;--green:#7ee2b1;--mint:#143d30;--rust:#fac18e;--sand:#412e24;--tile:#1c2b27;--cta:#10644e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1140px,96%);margin:auto;padding:16px 0}header,nav,.bar,.flex,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.bar{justify-content:space-between}header,footer{padding:0 4px 14px}.brand{font-size:20px;letter-spacing:-1.3px;font-weight:780}.brand i{font-style:normal;color:var(--green)}.word{border-left:1px solid var(--line);padding-left:12px;font-weight:600}
+section{border:1px solid var(--line);padding:clamp(13px,3vw,32px);border-radius:19px;background:var(--paper);box-shadow:0 10px 25px #173a2807}small,footer,p,summary,output{color:var(--sub)}small,footer{font-size:12px}p{margin:6px 0 12px;max-width:79ch}h1,h2{line-height:1.12;letter-spacing:-.045em;margin:10px 0}h1{font-size:clamp(25px,3.3vw,40px);font-weight:665}h2{font-size:25px}b{font-weight:660}button,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 12px;cursor:pointer;max-width:100%}button{font-weight:580}button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true]{color:var(--green);background:var(--mint);border-color:var(--green)}button[aria-pressed=true]:before{content:'✓  '}.solid{background:var(--cta);color:white;border:1px solid var(--cta)}:focus-visible{outline:3px solid var(--green);outline-offset:2px}label{font-weight:600}input{accent-color:var(--green);width:100%;margin:12px 0 0;cursor:pointer}output{float:right;color:var(--green);font-weight:700}nav{border-bottom:1px solid var(--line);margin:15px 0 18px;gap:18px}nav button{padding:9px 0;background:none;border:none;border-bottom:2px solid transparent;border-radius:0;color:var(--sub)}nav [aria-current=true]{color:var(--green);border-color:currentColor}.tag{text-transform:uppercase;color:var(--green);letter-spacing:.075em;font-size:11px;font-weight:730}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:22px;margin-top:18px}.sheet{min-width:0}table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}th,td{padding:8px 3px;font-size:13px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--sub);font-weight:550}th:first-child{width:28%}td button{background:none;border:none;padding:4px 2px;text-align:left;overflow-wrap:anywhere;display:block;width:100%}td span{display:block;border-radius:6px;padding:10px 4px;text-align:center;font-weight:620}tr.sel td:first-child{border-left:3px solid var(--green);padding-left:7px;color:var(--green)}td small{display:block;font-weight:420}.yes{color:var(--green);background:var(--mint)}.no{color:var(--rust);background:var(--sand)}.na{color:var(--sub);background:var(--tile)}.dim{opacity:.58}.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:21px}.controls label{font-size:13px}aside{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;overflow-wrap:anywhere}aside div{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}aside p{font-size:13px;margin-bottom:2px}aside b{padding:2px 5px;border-radius:4px}.track{display:block;position:relative;height:5px;border-radius:4px;margin:18px 0;background:var(--line)}.track i{height:100%;display:block;background:var(--green);border-radius:4px}.track em{position:absolute;top:-5px;height:15px;border-left:2px solid var(--ink)}.mt{margin:15px 0 2px}footer{margin-top:15px}details{border-top:1px solid var(--line);margin-top:18px;padding-top:13px}summary{cursor:pointer;font-weight:620}textarea{width:100%;min-height:85px;cursor:text;font:13px/1.4 monospace;margin:8px 0}#context{overflow-wrap:anywhere}#error{color:var(--rust)}[hidden]{display:none!important}#io{margin-top:14px}.legend{display:block;margin-top:10px}.rules{line-height:1.6}.form{flex:1 1 240px;min-width:0}
+@media(max-width:815px){.grid{grid-template-columns:1fr}main{width:97%}.grid{gap:14px}}
+@media(max-width:530px){main{padding:10px 0}.word{font-size:12px;padding-left:6px}header .flex{gap:5px}.brand{font-size:17px}nav{gap:14px}button,select{font-size:12px;padding:8px}td,th,td button{font-size:11px;padding:7px 1px}td span{padding:9px 0}td small{font-size:10px}.controls{gap:14px}.controls label{font-size:12px}.controls output{float:none;display:block}.grid{margin-top:10px}.flex,.bar{gap:6px}.tag{font-size:10px}section{padding:12px}.bar select{max-width:100%}#theme{font-size:11px;padding:6px}aside{padding:13px}}
+</style></head>
+<body><main><header><div class="flex"><span class="brand">Valu<i>Edge</i></span><span class="word">Stock Screener Studio</span></div><button id="theme">Dark</button></header>
+<section><div id="context"></div><h1 id="headline" aria-live="polite"></h1><p id="lead"></p>
+<nav aria-label="Review"><button id="screen">Compare</button><button id="changes">Changes</button><button id="data">Snapshots</button></nav>
+<div id="work">
+<div class="bar"><div class="flex" id="lenses"><button>Price</button><button>Quality</button><button>Growth</button></div>
+<select id="filter" aria-label="Filter visible rows"></select></div>
+<div class="grid"><div class="sheet">
+<table><thead id="headers"></thead><tbody id="rows"></tbody></table>
+<small class="legend" id="legend"></small>
+<div class="controls"><label>Fair value cut <output id="cv"></output><input id="cut" type="range" min="0" max="30" value="0"></label><label>Min. discount <output id="tv"></output><input id="target" type="range" min="5" max="40" value="20"></label></div>
+<div class="bar mt"><button id="reset">Reset assumptions</button><button id="review" class="solid">Review changes →</button></div></div><aside id="notes"></aside></div>
+<details><summary>Rules, evidence and limits</summary><p class="rules">Price tests the discount to estimated value after the cut. Quality requires ROIC and operating margin each above 15% and free cash flow yield above 0.0001%. Growth requires annual EPS growth of at least 10% and a positive PEG below 1. These are illustrative tests. Missing fields remain unresolved unless a known condition already fails.</p><p>Near misses count individual active conditions. A missing input disqualifies a near miss. Changes compare the same rules on both dates. Price-only entries require a falling price, a previously failed price test and unchanged eligibility on the other active tests. A missing listing never confirms an exit. Compare only like-for-like, split-consistent observations. Provider update dates are distinct from trading dates.</p></details>
+</div>
+<div id="io" hidden><p>Load only a board snapshot with verified units and dates. Use the same scope and share basis on each date. This page processes data in memory. Copy an export if you want to keep it.</p>
+<div class="flex"><label class="form">Current snapshot<textarea id="now" spellcheck="false" placeholder="Paste current JSON"></textarea></label><label class="form">Previous snapshot (optional)<textarea id="old" spellcheck="false" placeholder="Paste previous JSON"></textarea></label></div>
+<p role="alert" id="error"></p><div class="flex"><button id="load" class="solid">Load snapshots</button><button id="export">Export snapshot</button><button id="demo">Use fictional example</button></div>
+<label id="copy" hidden>Copy this JSON for your next review<textarea readonly id="result"></textarea></label></div>
+</section><footer>ValuEdge · Research only · No trade execution <span>Private comparison · No network calls</span></footer>
+</main><script type="application/json" id="payload">null</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), labels=['Price','Quality','Growth'], buttons=[...$('lenses').children];
+const num=x=>typeof x==='number'&&Number.isFinite(x),pct=x=>num(x)?(100*x).toFixed(1)+'%':'?',fmt=x=>num(x)?x.toLocaleString('en-US',{maximumFractionDigits:4}):'?',word=x=>x==null?'Missing':x?'Pass':'Miss',cls=x=>x==null?'na':x?'yes':'no';
+const node=(tag,txt,c)=>{let n=document.createElement(tag);n.textContent=txt??'';if(c)n.className=c;return n};
+const ok=(v,fn)=>num(v)?fn(v):null,join=a=>a.includes(false)?false:a.includes(null)?null:true;
+function date(d){return typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d}
+function clean(d){
+ if(!d||(d.version!=null&&d.version!==1)||typeof d.scope!=='string'||!d.scope.trim()||d.scope.length>400||!date(d.asOf)||!Array.isArray(d.rows)||d.rows.length>500)throw Error('Check scope, date and rows (up to 500).');
+ const seen=new Set(),rows=d.rows.map(x=>{
+ if(!x||!['symbol','venue','ccy'].every(k=>typeof x[k]==='string'&&/^[A-Za-z0-9._:/^& -]{1,36}$/.test(x[k]))||!/^[A-Za-z]{3}$/.test(x.ccy))throw Error('Each row needs a symbol, venue and three-letter currency.');
+ const r={symbol:x.symbol.trim(),venue:x.venue.trim(),ccy:x.ccy};
+ if(!r.symbol||!r.venue||seen.has(key(r)))throw Error('Use unique, nonempty listings.');seen.add(key(r));
+ for(let k of ['price','value','roic','margin','fcfy','growth','peg']){if(x[k]!=null&&(!num(x[k])||Math.abs(x[k])>1e18))throw Error('Use numbers or null for observations.');r[k]=x[k]??null}
+ for(let k of ['pd','vd','fd']) r[k]=date(x[k])&&x[k]<=d.asOf?x[k]:null;
+ return r});
+ let active=labels.filter(l=>Array.isArray(d.active)&&d.active.includes(l));
+ return {version:1,scope:d.scope,asOf:d.asOf,complete:d.complete===true,fictional:d.fictional===true,rows,cut:Number.isInteger(d.cut)&&d.cut>=0&&d.cut<=30?d.cut:0,target:Number.isInteger(d.target)&&d.target>=5&&d.target<=40?d.target:20,active:active.length?active:labels.slice()}
+}
+function key(r){return [r.symbol,r.venue,r.ccy].join('|')}
+function passes(p,v,h,t){if(!(p>0&&v>0))return null;
+ const a=p*10000,b=v*(100-h)*(100-t);return a<=b||a-b<=Number.EPSILON*Math.max(a,b)*3}
+function assess(r,h,t,active){
+ const v=r.vd&&r.value>0?r.value*(100-h)/100:null,p=r.pd&&r.price>0?r.price:null,lim=v?v*(100-t)/100:null;
+ const f=(k,test)=>r.fd?ok(r[k],test):null;
+ const rules=[[passes(p,r.vd?r.value:null,h,t)],[f('roic',n=>n>.15),f('margin',n=>n>.15),f('fcfy',n=>n>.000001)],[f('growth',n=>n>=.10),f('peg',n=>n>0&&n<1)]];
+ const tests=rules.map(join),used=rules.filter((_,i)=>active.includes(labels[i])).flat(),miss=used.filter(x=>x===false).length;
+ return {p,v,lim,discount:p&&v?1-p/v:null,tests,pass:join(used),near:miss===1&&!used.includes(null),rules}
+}
+function delta(a,b,h,t,active){
+ if(!a||!b||key(a)!==key(b))return 'Unverified';
+ const prev=assess(a,h,t,active),cur=assess(b,h,t,active);
+ if(prev.pass===null||cur.pass===null)return 'Unverified';
+ if(prev.pass===cur.pass)return cur.pass?'Still passes':'Still outside';
+ if(!cur.pass)return 'Exit';
+ if(!active.includes('Price'))return 'Other rules';
+ if(prev.tests[0]===true)return 'Other rules';
+ if(prev.tests[0]==null||!prev.p||!prev.v||!cur.p||!cur.v)return 'Unverified';
+ if(!active.filter(l=>l!=='Price').every(l=>prev.tests[labels.indexOf(l)]===true))return 'Mixed';
+ const byPrice=passes(cur.p,a.value,h,t),byValue=passes(prev.p,b.value,h,t);
+ return byPrice&&!byValue&&cur.p<prev.p?'Price drop':byValue&&!byPrice?'Estimate':'Mixed'
+}
+function sample(prior){
+ const asOf=prior?'2026-06-05':'2026-06-12';
+ const src=[['Harbor',64,100,.231,.182,.051,.12,2.1],['Pinecross',84,120,.121,.136,.039,.18,.86],['Kitefield',44.4,60,.21,.17,.046,.16,.92],['Glenmoor',92.4,120,.192,.186,.042,.13,null],['Solmere',39.5,50,null,.165,.045,.14,.81],['Norvale',52,60,.25,.187,.033,.094,1.4]];
+ if(prior){src[0][1]=85;src[2][2]=54;src[5][1]=46}
+ return clean({scope:'US industrials · six illustrative listings',asOf,complete:true,fictional:true,rows:src.map(([symbol,price,value,roic,margin,fcfy,growth,peg])=>({symbol,venue:'EX',ccy:'USD',price,value,roic,margin,fcfy,growth,peg,pd:asOf,vd:asOf,fd:'2026-05-20'}))})
+}
+let now,old,mode='screen',sel,active,cut,target;
+function reset(){active=now.active.slice();$('cut').value=now.cut;$('target').value=now.target}
+function load(a,b){
+ const v=clean(a),p=b?clean(b):null;
+ if(p&&(v.asOf<=p.asOf||v.scope!==p.scope||v.fictional!==p.fictional))throw Error('Use an earlier snapshot with the same scope and data type.');
+ if([v,p].some(x=>x&&x.version!==1))throw Error('Use a version 1 snapshot.');
+ now=v;old=p;sel=null;reset();$('copy').hidden=true;$('error').textContent='';$('now').value='';$('old').value='';$('result').value='';show('screen')
+}
+function show(id){
+ mode=id;sel=null;for(let k of ['screen','changes','data'])$(k).setAttribute('aria-current',k===id);
+ $('io').hidden=id!=='data';$('work').hidden=id==='data';
+ const options=id==='changes'?['All changes','Price drop','Estimate','Mixed','Other rules','Exit','Unverified','All listings']:['All listings','Verified passes','One rule missed','Unresolved'];
+ $('filter').replaceChildren(...options.map(x=>node('option',x)));draw()
+}
+function details(item){
+ let box=$('notes');box.replaceChildren(node('span','Evidence','tag'));
+ if(!item){box.append(node('p',mode==='changes'&&!old?'Load an earlier snapshot to check for changes.':'No rows in this view. Change the filter or review the source observations.'));return}
+ let {r,z,prev,event}=item;
+ box.append(node('h2',r.symbol),node('small',r.venue+' · '+r.ccy+' · '+(mode==='changes'?event:word(z.pass))));
+ function note(title,txt,c){let d=node('div');d.append(node('b',title,c),node('p',txt));box.append(d)}
+ if(mode==='changes'){
+ note('Price / estimate',(prev?fmt(prev.price)+' / '+fmt(prev.value):'Unknown')+' → '+(item.present?fmt(r.price)+' / '+fmt(r.value):'Unknown'));
+ if(prev)box.append(node('small','Earlier price '+(prev.pd||'undated')+' · estimate '+(prev.vd||'undated')));
+ if(!item.present){box.append(node('p','No current row. This does not establish an exit.'));return}
+ }
+ if(z.p&&z.lim){
+ const rail=node('span',null,'track'),w=Math.max(z.p,z.lim)*1.13,bar=node('i'),notch=node('em');
+ bar.style.width=(z.p/w*100)+'%';notch.style.left=(z.lim/w*100)+'%';rail.append(bar,notch);
+ box.append(rail,node('small','Price '+fmt(z.p)+' · threshold '+fmt(z.lim)));
+ }
+ const texts=[
+ 'Original estimate '+fmt(r.value)+' · stressed '+fmt(z.v)+' · discount '+pct(z.discount)+'. Minimum '+target+'%.',
+ 'ROIC '+pct(r.roic)+' and operating margin '+pct(r.margin)+' must each exceed 15%. FCF yield '+pct(r.fcfy)+' must exceed 0.0001%.',
+ 'EPS growth '+pct(r.growth)+' must reach 10%. PEG '+fmt(r.peg)+' must be positive and below 1.'];
+ labels.forEach((l,i)=>{if(active.includes(l))note(l+' · '+word(z.tests[i]),texts[i],cls(z.tests[i]))});
+ note('Source dates','Price '+(r.pd||'unknown')+' · estimate '+(r.vd||'unknown')+' · financial update '+(r.fd||'unknown'));
+}
+function draw(){
+ cut=+$('cut').value;target=+$('target').value;$('cv').textContent=cut+'%';$('tv').textContent=target+'%';
+ buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',active.includes(labels[i]));b.disabled=active.length===1&&active.includes(labels[i])});
+ $('context').replaceChildren(node('span',(now.fictional?'Fictional data':'Supplied data')+' · '+(now.complete?'Defined set':'Partial coverage')+' · '+now.asOf,'tag'),node('small','  /  '+now.scope));
+ const h=$('headline'),lead=$('lead'),changes=mode==='changes',filter=$('filter').value;
+ if(mode==='data'){h.textContent='Keep your baseline.';lead.textContent='Export today’s visible research or load two matching snapshots to review changes.';return}
+ $('review').textContent=changes?(old?'Compare →':'Load baseline →'):'Review changes →';
+ const map=new Map((old?.rows||[]).map(r=>[key(r),r])),set=new Set(now.rows.map(key));
+ let a=now.rows.map(r=>({r,present:true,z:assess(r,cut,target,active),prev:map.get(key(r)),event:delta(map.get(key(r)),r,cut,target,active)}));
+ const count=a.filter(x=>x.z.pass).length,unknown=a.filter(x=>x.z.pass==null).length;
+ if(changes){
+ if(old)for(const r of old.rows)if(!set.has(key(r)))a.push({r,present:false,z:null,prev:r,event:'Unverified'});
+ const c=a.filter(x=>['Price drop','Estimate','Mixed','Other rules'].includes(x.event)),drops=c.filter(x=>x.event==='Price drop').length;
+ h.textContent=old?c.length+' new '+(c.length===1?'match':'matches')+' · '+drops+' from a price drop':'Compare two research dates.';
+ lead.textContent=old?old.asOf+' → '+now.asOf+' · '+a.filter(x=>x.event==='Exit').length+' verified exits · '+a.filter(x=>x.event==='Unverified').length+' unverified. Identical active tests applied to both dates.':'Load an earlier snapshot with matching criteria. A single result cannot show a change.';
+ a=old?a.filter(x=>filter==='All listings'||(filter==='All changes'?!x.event.startsWith('Still'):x.event===filter)):[];
+ }else{
+ h.textContent=count===1?'Only '+a.find(x=>x.z.pass).r.symbol+' clears every active test.':count+' of '+a.length+' clear every active test.';
+ lead.textContent=a.length+' visible · '+(a.length-count-unknown)+' ruled out · '+unknown+' unresolved. Select a listing for the numbers and dates.';
+ a=a.filter(x=>filter==='All listings'||(filter==='Verified passes'?x.z.pass:filter==='Unresolved'?x.z.pass===null:x.z.near));
+ }
+ const hdr=node('tr');for(let title of changes?['Listing','Before','Now','Driver']:['Listing','Discount','ROIC','PEG'])hdr.append(node('th',title));$('headers').replaceChildren(hdr);
+ let pick=a.find(x=>key(x.r)===sel)||a.find(x=>x.z?.pass)||a[0];sel=pick?key(pick.r):null;
+ $('rows').replaceChildren();a.forEach(item=>{
+ let {r,z,event,prev}=item;const tr=node('tr',null,item===pick?'sel':''),first=node('td'),btn=node('button',r.symbol);
+ btn.append(node('small',r.venue+' · '+r.ccy));btn.onclick=()=>{sel=key(r);draw();[...$('rows').querySelectorAll('button')][a.indexOf(item)].focus({preventScroll:true})};first.append(btn);tr.append(first);
+ if(changes){const pre=prev?assess(prev,cut,target,active).pass:null;[pre,z?.pass??null].forEach(v=>{let td=node('td');td.append(node('span',word(v),cls(v)));tr.append(td)});tr.append(node('td',event))}
+ else [pct(z.discount),pct(r.roic),fmt(r.peg)].forEach((value,i)=>{
+ let td=node('td',null,active.includes(labels[i])?'':'dim'),v=z.tests[i],badge=node('span',(v===true?'✓ ':v===false?'× ':'? ')+(value==='?'?'—':value),cls(v));
+ badge.setAttribute('aria-label',labels[i]+' '+word(v)+' '+value);td.append(badge);tr.append(td)});
+ $('rows').append(tr)
+ });
+ $('legend').textContent=changes?'Before and now use the same active assumptions.':'✓ Pass   ·   × Miss   ·   ? Missing. Each mark covers its entire test.';
+ details(pick)
+}
+for(let k of ['screen','changes','data'])$(k).onclick=()=>show(k);
+buttons.forEach((b,i)=>b.onclick=()=>{const l=labels[i];active=active.includes(l)?active.filter(x=>x!==l):active.concat(l);draw()});
+$('target').oninput=$('cut').oninput=$('filter').onchange=draw;
+$('review').onclick=()=>show(mode==='changes'?old?'screen':'data':'changes');
+$('reset').onclick=()=>{reset();show(mode)};
+$('demo').onclick=()=>load(sample(false),sample(true));
+$('theme').onclick=()=>{$('theme').textContent=document.documentElement.classList.toggle('dark')?'Light':'Dark'};
+if(matchMedia('(prefers-color-scheme:dark)').matches)$('theme').click();
+$('export').onclick=()=>{$('copy').hidden=false;$('result').value=JSON.stringify({...now,cut,target,active});$('result').select()};
+$('load').onclick=()=>{try{load(JSON.parse($('now').value),$('old').value.trim()?JSON.parse($('old').value):null)}catch(e){$('error').textContent=e.name==='SyntaxError'?'Check your snapshot JSON.':e.message}};
+try{const d=JSON.parse($('payload').textContent);if(d)load(d,d.previous);else $('demo').click()}catch(e){load({scope:'Awaiting valid input',rows:[],asOf:new Date().toISOString().slice(0,10)});show('data');$('error').textContent='Check the supplied snapshot.'}
+</script></body></html>

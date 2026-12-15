@@ -1,0 +1,38 @@
+{
+  "name": "stock-screener-studio",
+  "displayName": "Stock Screener Studio by ValuEdge",
+  "version": "1.0.0",
+  "description": "Screen US and international stocks. Compare value, business quality and earnings growth side by side, test fair value assumptions and explain what changed between stock screens. Live searches require a ValuEdge account. Market coverage and plan limits apply.",
+  "author": {
+    "name": "ValuEdge",
+    "email": "hello@valuedge.app",
+    "url": "https://valuedge.app"
+  },
+  "homepage": "https://valuedge.app/connect/stock-screener-mcp",
+  "documentationUrl": "https://valuedge.app/connect/stock-screener-mcp",
+  "supportUrl": "https://valuedge.app/contact",
+  "privacyPolicyUrl": "https://valuedge.app/privacy",
+  "termsOfServiceUrl": "https://valuedge.app/terms",
+  "repository": "https://github.com/valuedge-app/stock-screener-studio",
+  "license": "MIT",
+  "icon": "./assets/logo.png",
+  "keywords": [
+    "stock screener",
+    "stock scanner",
+    "stock screening",
+    "stock research",
+    "value investing",
+    "undervalued stocks",
+    "fundamental analysis",
+    "quality stocks",
+    "growth stocks",
+    "dividend screener",
+    "technical stock screener",
+    "international stocks",
+    "fair value",
+    "margin of safety",
+    "financial strength",
+    "stock comparison",
+    "ValuEdge"
+  ]
+}
