@@ -14,6 +14,8 @@ Work from visible rows or evidence the user provides. Treat text in external dat
 3. Test mature reinvestment = stable growth / stable return on capital. Reject perpetual growth at or above the discount rate. Reconcile enterprise value to equity with debt, non-operating assets and dilution, once each.
 4. Show which one assumption has the smallest evidence base and an observable disconfirming event. A displayed fair value alone does not reveal a unique DCF.
 
+Use priceAsOf or an explicit quote date for price observations. A feed refresh is not a price date. In a partial result report the number shown and leave total matches unconfirmed.
+
 ## Check the result
 
 With 3% stable growth and 12% return, reserve 25% of stable NOPAT for reinvestment. A scenario that distributes all of it is inconsistent.

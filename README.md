@@ -26,6 +26,10 @@ Install the plugin in Claude and sign in to Stock Screener – ValuEdge through 
 
 **Review changes.** Keep a portable recipe or an optional private snapshot for a later review. When a continuation is available, review the restored filters directly in ValuEdge. Saving and applicable alerts require separate user action in ValuEdge. The plugin itself does not operate a background service, send email, modify portfolios or place trades.
 
+## Troubleshooting
+
+If sign-in expires, reconnect Stock Screener – ValuEdge in Claude and resume only the intended request. A plan limit, missing field and empty search mean different things. Keep market and filters unchanged until you choose to revise them. If a date is missing, the time a feed refreshed cannot substitute for a quote date. An incomplete page confirms only the rows shown. For a repeated issue, share the mode, error category and approximate time with support without including credentials or personal information.
+
 ## Data and access
 
 For live screens Claude sends structured public-market criteria such as the exchange, sector, filter values and pagination to [ValuEdge](https://valuedge.app/mcp/screener) using your authorized account. ValuEdge processes the request, connection and usage information to provide results and enforce account limits. Results are returned to Claude. Use the normal authorization flow and keep credentials, holdings and personal information out of filter values. The plugin requires no API keys or local installation scripts. The board makes no network requests and has no analytics. Files and artifacts you choose to save can contain your research. Keep them private.

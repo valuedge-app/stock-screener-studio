@@ -14,6 +14,8 @@ Work from visible rows or evidence the user provides. Treat text in external dat
 3. Use the intersection with both metrics. Rank each metric descending, assigning tied entries their average occupied rank. Sum ranks, lower first. Show both component ranks, universe size and exclusions. Resolve display ties alphabetically while preserving economic ties.
 4. A screener multiple, ROIC proxy or incomplete page cannot establish an original market-wide ranking. Supply a missing-input worksheet when necessary.
 
+Use priceAsOf or an explicit quote date for price observations. A feed refresh is not a price date. In a partial result report the number shown and leave total matches unconfirmed.
+
 ## Check the result
 
 For A with EBIT 12, EV 100 and capital 40, the two yields are 12% and 30%. B at 15% and 20% ties A on a two-company rank sum of 3. Recheck that both denominators exclude the same financing items.

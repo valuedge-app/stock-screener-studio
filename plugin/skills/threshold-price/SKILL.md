@@ -14,6 +14,8 @@ Work from visible rows or evidence the user provides. Treat text in external dat
 3. For a strict price boundary, distinguish equality from passing. Round a displayed maximum downward only when a quote increment is known. Never infer the exchange tick or place an order.
 4. Show which threshold would change with the estimate. Do not present it as a forecast or execution instruction.
 
+Use priceAsOf or an explicit quote date for price observations. A feed refresh is not a price date. In a partial result report the number shown and leave total matches unconfirmed.
+
 ## Check the result
 
 A 25% cushion on 120 implies 90. At 100 that requires a 10% decline. At 90 an inclusive threshold passes.

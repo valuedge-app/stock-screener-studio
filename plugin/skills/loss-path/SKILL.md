@@ -14,6 +14,8 @@ Work from visible rows or evidence the user provides. Treat text in external dat
 3. Distinguish temporary multiple compression from inability to refinance or a permanent decline in normalized earnings. State assumptions and what cannot be quantified.
 4. For each row report the first observable warning, the counterevidence and the next reporting date if known. Avoid invented probabilities.
 
+Use priceAsOf or an explicit quote date for price observations. A feed refresh is not a price date. In a partial result report the number shown and leave total matches unconfirmed.
+
 ## Check the result
 
 If liquidity is 40 and a 60 maturity is due before new cash generation, show a 20 funding gap under that assumption. Identify committed facilities separately.
